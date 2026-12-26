@@ -6,6 +6,12 @@ fi
 # Set path
 export PATH=$PATH:~/.local/scripts:~/.local/bin:~/bin:${CARGO_HOME:-$HOME/.local/share/cargo}/bin:~/go/bin:${KREW_ROOT:-$HOME/.local/share/krew}/bin:${BUN_INSTALL:-$HOME/.local/bun}/bin
 
+# macOS: Homebrew first, since everything below needs its tools, plus wl-copy/wl-paste stand-ins
+if [[ $OSTYPE == darwin* ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+  export PATH=~/repos/dotfiles/macos/bin:$PATH
+fi
+
 # Run my greeting script before the instant prompt
 ~/greeting.sh
 
@@ -71,12 +77,12 @@ eval "$(zoxide init zsh)"
 source ~/alias.sh
 source ~/functions.sh
 
-. "$HOME/.local/bin/env"
+[[ -r "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
 # opencode
-export PATH=/home/bpadair/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+[[ -x /home/linuxbrew/.linuxbrew/bin/brew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 
 # bun completions
 [ -s "${BUN_INSTALL:-$HOME/.local/bun}/_bun" ] && source "${BUN_INSTALL:-$HOME/.local/bun}/_bun"

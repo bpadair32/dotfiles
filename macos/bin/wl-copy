@@ -1,0 +1,9 @@
+#!/bin/sh
+# macOS stand-in for wl-copy, so tmux.conf works unchanged.
+# macOS has no PRIMARY selection, so --primary goes to a private file.
+if [ "$1" = "--primary" ]; then
+  umask 077
+  cat > "${TMPDIR:-/tmp}/primary-selection"
+else
+  LC_CTYPE=UTF-8 pbcopy
+fi
