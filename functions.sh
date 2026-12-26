@@ -12,7 +12,11 @@ function recently_modified() {
 }
 
 function mem_hog() {
-	ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem | head
+	if [[ $OSTYPE == darwin* ]]; then
+		ps -Aceo pid,ppid,%mem,%cpu,comm -m | head
+	else
+		ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem | head
+	fi
 }
 
 function monitorProcess() {
